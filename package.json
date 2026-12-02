@@ -1,0 +1,1 @@
+{"name":"camera-empatiei","version":"1.0.0","private":true,"scripts":{"build":"node -e \"console.log('Site static pregătit')\""},"dependencies":{"qrcode":"^1.5.4"}}

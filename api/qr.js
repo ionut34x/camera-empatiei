@@ -1,0 +1,1 @@
+const QRCode=require('qrcode');module.exports=async(req,res)=>{try{const u=new URL(String(req.query.url||''));if(!['https:','http:'].includes(u.protocol)||u.href.length>400)throw Error();res.setHeader('Content-Type','image/svg+xml');res.send(await QRCode.toString(u.href,{type:'svg',margin:2,color:{dark:'#203e42',light:'#ffffff'}}))}catch{res.status(400).send('Adresă invalidă')}};
