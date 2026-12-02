@@ -1,3 +1,36 @@
-const crypto=require('node:crypto');const cases=require('../public/cases.js');
-module.exports=async(req,res)=>{res.setHeader('Cache-Control','no-store');if(req.method!=='POST')return res.status(405).json({error:'Metodă neacceptată.'});const url=process.env.SUPABASE_URL,key=process.env.SUPABASE_SERVICE_ROLE_KEY;if(!url||!key)return res.status(503).json({error:'Baza de date nu este configurată.'});let b=req.body;if(typeof b==='string'){try{b=JSON.parse(b)}catch{return res.status(400).json({error:'Cerere invalidă.'})}}b=b||{};let room=String(b.room||'');if(!/^[A-Z0-9]{1,12}$/.test(room))return res.status(400).json({error:'Cod de sală invalid.'});async function db(path,method='GET',body){let r=await fetch(url.replace(/\/$/,'')+'/rest/v1/empathy_players'+path,{method,headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json',Prefer:'return=representation'},body:body===undefined?undefined:JSON.stringify(body)});if(!r.ok){console.error('Supabase:',r.status,await r.text());throw Error('Baza de date nu răspunde. Verifică setările.')}return r.json()}
-try{if(b.type==='leaderboard'){let players=await db('?room=eq.'+room+'&select=name,score,progress&order=score.desc,progress.desc,updated_at.asc&limit=200');return res.json({players})}if(b.type==='join'){let name=String(b.name||'').trim();if(!name||name.length>30)return res.status(400).json({error:'Introdu un nume de maximum 30 caractere.'});let token=crypto.randomUUID();await db('','POST',{room,name,token});return res.json({name,token})}if(b.type==='submit'){let token=String(b.token||'');if(!/^[0-9a-f-]{36}$/.test(token))return res.status(400).json({error:'Sesiune invalidă.'});let idx=b.index,c=cases[idx];if(!Number.isInteger(idx)||!c||!Number.isInteger(b.verdict)||b.verdict<0||b.verdict>=cases.length||!b.actions||!c.objects.every(o=>[0,1].includes(b.actions[o[0]])))return res.status(400).json({error:'Investigație incompletă.'});let rows=await db('?room=eq.'+room+'&token=eq.'+token+'&select=score,progress,last_points');let p=rows[0];if(!p)return res.status(404).json({error:'Jucător necunoscut.'});if(p.progress===idx+1)return res.json({score:p.score,points:p.last_points});if(p.progress!==idx)return res.status(409).json({error:'Ordinea cazurilor este invalidă.'});let points=c.objects.reduce((s,o)=>s+(b.actions[o[0]]===o[4]?50:0),0)+(b.verdict===idx?100:0);let updated=await db('?room=eq.'+room+'&token=eq.'+token+'&progress=eq.'+idx,'PATCH',{score:p.score+points,progress:idx+1,last_points:points,updated_at:new Date().toISOString()});if(!updated.length)return res.status(409).json({error:'Scorul a fost deja transmis. Încearcă din nou.'});return res.json({score:updated[0].score,points})}return res.status(400).json({error:'Acțiune necunoscută.'})}catch(e){return res.status(503).json({error:e.message})}};
+const URL = 'https://jdcubqtsbktoklijvewb.supabase.co/functions/v1/empathy-game';
+
+const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpkY3VicXRzYmt0b2tsaWp2ZXdiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMzgyMTAsImV4cCI6MjExMTgxNDIxMH0.hx6FImioOBvkjQn7P0aqGEePQxh6E8-kfk8zQD9eSiE';
+
+module.exports = async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+
+  if (req.method !== 'POST')
+    return res.status(405).json({
+      error: 'Metodă neacceptată.'
+    });
+
+  try {
+    const body = typeof req.body === 'string'
+      ? req.body
+      : JSON.stringify(req.body || {});
+
+    const response = await fetch(URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: KEY,
+        Authorization: 'Bearer ' + KEY
+      },
+      body
+    });
+
+    const data = await response.json();
+    return res.status(response.status).json(data);
+
+  } catch (e) {
+    return res.status(503).json({
+      error: 'Conexiunea la baza de date nu răspunde.'
+    });
+  }
+};
