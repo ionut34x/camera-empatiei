@@ -140,6 +140,47 @@
     @media(prefers-reduced-motion:reduce){
       *{animation:none!important;transition:none!important}
     }
+
+    .hot.good, .actions button.good {
+    background: #16a34a !important;
+    color: white !important;
+    animation: correctPop 0.4s ease;
+}
+
+.hot.bad, .actions button.bad {
+    background: #ef4444 !important;
+    color: white !important;
+    animation: wrongShake 0.4s ease;
+}
+
+.good-text {
+    background: #dcfce7;
+    color: #15803d !important;
+    padding: 14px;
+    border-radius: 10px;
+    font-weight: 800;
+}
+
+.bad-text {
+    background: #fee2e2;
+    color: #dc2626 !important;
+    padding: 14px;
+    border-radius: 10px;
+    font-weight: 800;
+}
+
+@keyframes correctPop {
+    50% { scale: 1.15; }
+}
+
+@keyframes wrongShake {
+    25% { translate: -5px 0; }
+    75% { translate: 5px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; }
+}
   </style>
 </head>
 <body>
