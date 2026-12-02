@@ -1,3 +1,156 @@
-<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Camera empatiei</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f0f5f4;color:#203e42;font:16px system-ui,sans-serif}header{display:flex;align-items:center;justify-content:space-between;padding:18px max(20px,5vw);background:#fff;border-bottom:1px solid #dce7e4}header b{font-size:20px}small,.muted{color:#657e7e}main{max-width:1100px;margin:auto;padding:25px}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(30px,5vw,56px);letter-spacing:-2px}button,a.btn{border:0;border-radius:13px;background:#176c66;color:white;padding:14px 19px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}button:hover,a.btn:hover{filter:brightness(1.1)}button:disabled{opacity:.55;cursor:default}button.secondary{background:#e2eeea;color:#225a55}input{width:100%;padding:15px;border:1px solid #b6ceca;border-radius:12px;font:inherit} .panel{background:white;border:1px solid #dce7e4;border-radius:23px;padding:24px;box-shadow:0 12px 35px #284f4410}.layout{display:grid;grid-template-columns:1.5fr 1fr;gap:20px}.room{position:relative;background:linear-gradient(140deg,#dce6f2,#b7cbda);border-radius:22px;overflow:hidden}.room svg{display:block;width:100%;height:auto}.hot{position:absolute;transform:translate(-50%,-50%);border-radius:50%;padding:0;width:40px;height:40px;border:3px solid white;background:#e3a64b;color:#163d3a;box-shadow:0 0 0 6px #fff5;animation:pulse 2s infinite}.hot.done{background:#4eb79a;animation:none}.hot:disabled{opacity:1}.hot:hover{transform:translate(-50%,-50%) scale(1.1)}@keyframes pulse{50%{box-shadow:0 0 0 11px #fff0}}.pill{display:inline-block;background:#e1f1ea;border-radius:99px;padding:7px 12px;font-weight:700;font-size:13px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.bar{height:8px;background:#dce9e5;border-radius:20px;overflow:hidden;margin:13px 0}.bar i{display:block;height:100%;background:#2c9f86;transition:width .3s}.choices{display:grid;gap:8px;margin-top:12px}.choices button{text-align:left;background:#edf4f2;color:#244b48}.choices button:hover{background:#d5e9e2}.notice{padding:13px;background:#edf5f0;border-radius:12px;margin:12px 0}.bad{background:#fff0df}.top{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:end;margin:20px 0}.pod{background:#e5f0ed;border-radius:18px;padding:18px;text-align:center;overflow-wrap:anywhere}.pod:first-child{background:#f8e8c6;padding:30px 18px}.pod strong{font-size:28px;display:block}.rank{display:grid;grid-template-columns:45px 1fr 80px 80px;gap:10px;padding:13px;border-bottom:1px solid #e5eeeb;align-items:center}.rank span{overflow-wrap:anywhere}.join{max-width:480px;margin:35px auto}.error{color:#9b3527}.tiny{font-size:13px}.score{font-size:24px;font-weight:800;color:#176c66}.speech{font-size:18px;line-height:1.5;border-left:4px solid #d7b06a;padding-left:12px}.hostgrid{display:grid;grid-template-columns:1fr 2fr;gap:20px}.hostgrid img{width:150px;max-width:100%;border-radius:10px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.actions button{font-size:13px;padding:10px;background:#e3efeb;color:#28534d}.actions button.done{background:#b9e2d2}.end{text-align:center}.hidden{display:none}@media(max-width:740px){main{padding:14px}.layout,.hostgrid{grid-template-columns:1fr}.panel{padding:16px}.hot{width:34px;height:34px}.rank{grid-template-columns:30px 1fr 65px 55px;font-size:14px}.top{gap:6px}.pod{padding:10px}.pod:first-child{padding:18px 8px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body><header><b>✚ Camera empatiei</b><span class="pill" id="mode">Investigații medicale</span></header><main id="app"></main><script src="cases.js"></script><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Camera empatiei</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#eef6f4,#f7fbfa);color:#203e42;font:16px system-ui,sans-serif}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px max(20px,5vw);background:#fff;border-bottom:1px solid #dce7e4;position:sticky;top:0;z-index:10}
+    header b{font-size:20px}
+    small,.muted{color:#657e7e}
+    main{max-width:1100px;margin:auto;padding:25px}
+    h1,h2,p{margin:0 0 12px}
+    h1{font-size:clamp(30px,5vw,56px);letter-spacing:-2px}
+    button,a.btn{border:0;border-radius:13px;background:#176c66;color:white;padding:14px 19px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+    button:hover,a.btn:hover{filter:brightness(1.08)}
+    button:disabled{opacity:.55;cursor:default}
+    button.secondary{background:#e2eeea;color:#225a55}
+    input{width:100%;padding:15px;border:1px solid #b6ceca;border-radius:12px;font:inherit}
+    .panel{background:white;border:1px solid #dce7e4;border-radius:23px;padding:24px;box-shadow:0 12px 35px #284f4410}
+    .layout{display:grid;grid-template-columns:1.5fr 1fr;gap:20px}
+    .room{position:relative;background:linear-gradient(140deg,#dce6f2,#b7cbda);border-radius:22px;overflow:hidden}
+    .room svg{display:block;width:100%;height:auto}
+    .hot{position:absolute;transform:translate(-50%,-50%);border-radius:50%;padding:0;width:42px;height:42px;border:3px solid white;background:#e3a64b;color:#163d3a;box-shadow:0 0 0 6px #fff5;animation:pulse 2s infinite;font-weight:900}
+    .hot.good{background:#4eb79a;animation:none;color:#fff}
+    .hot.bad{background:#d95c5c;animation:none;color:#fff}
+    .hot:hover{transform:translate(-50%,-50%) scale(1.1)}
+    @keyframes pulse{50%{box-shadow:0 0 0 11px #fff0}}
+    .pill{display:inline-block;background:#e1f1ea;border-radius:99px;padding:7px 12px;font-weight:700;font-size:13px}
+    .pill.online{background:#d8f3e8;color:#166147}
+    .pill.offline{background:#ffe7dd;color:#8d3b28}
+    .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .bar{height:8px;background:#dce9e5;border-radius:20px;overflow:hidden;margin:13px 0}
+    .bar i{display:block;height:100%;background:linear-gradient(90deg,#2c9f86,#49c2a3);transition:width .3s}
+    .choices{display:grid;gap:8px;margin-top:12px}
+    .choices button{text-align:left;background:#edf4f2;color:#244b48}
+    .choices button:hover{background:#d5e9e2}
+    .notice{padding:13px;background:#edf5f0;border-radius:12px;margin:12px 0}
+    .bad{background:#fff0df}
+    .good-text{color:#137a55;font-weight:700}
+    .bad-text{color:#b33a3a;font-weight:700}
+    .top{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:end;margin:20px 0}
+    .pod{border-radius:18px;padding:18px;text-align:center;overflow-wrap:anywhere;position:relative;animation:floaty 3s ease-in-out infinite}
+    .podium-1{background:linear-gradient(180deg,#ffe8a8,#f7d67a);padding:30px 18px}
+    .podium-2{background:linear-gradient(180deg,#eef2f5,#d9e0e6)}
+    .podium-3{background:linear-gradient(180deg,#f5e1d6,#e8c1a5)}
+    .medal{font-size:32px;margin-bottom:8px}
+    .pod-name{font-weight:800;font-size:18px}
+    .pod-score{font-size:22px;font-weight:900;color:#145a54}
+    @keyframes floaty{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-6px)}
+    }
+    .rank-wrap{border-radius:18px;overflow:hidden;border:1px solid #e3ece9}
+    .rank{display:grid;grid-template-columns:60px 1fr 90px 80px;gap:10px;padding:13px;border-bottom:1px solid #e5eeeb;align-items:center;background:#fff}
+    .rank:nth-child(odd){background:#f9fcfb}
+    .rank span{overflow-wrap:anywhere}
+    .join{max-width:480px;margin:35px auto}
+    .error{color:#9b3527}
+    .score{font-size:24px;font-weight:800;color:#176c66}
+    .speech{font-size:18px;line-height:1.5;border-left:4px solid #d7b06a;padding-left:12px}
+    .hostgrid{display:grid;grid-template-columns:1fr 2fr;gap:20px}
+    .hostgrid img{width:150px;max-width:100%;border-radius:10px}
+    .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+    .actions button{font-size:13px;padding:10px;background:#e3efeb;color:#28534d}
+    .actions button.good{background:#c9f0e2;color:#115742}
+    .actions button.bad{background:#ffe0e0;color:#8d3131}
+    .end{text-align:center}
+    .hero-panel{position:relative;overflow:hidden}
+    .hero-panel::after{
+      content:"🩺";
+      position:absolute;
+      right:18px;
+      top:14px;
+      font-size:54px;
+      opacity:.08;
+      animation:floaty 4s ease-in-out infinite;
+    }
+    .leaderboard-panel{position:relative;overflow:hidden}
+    .med-banner{margin:10px 0 18px}
+    .med-icons{display:flex;gap:14px;justify-content:center;font-size:24px;animation:sway 5s ease-in-out infinite}
+    @keyframes sway{
+      0%,100%{transform:translateX(0)}
+      50%{transform:translateX(6px)}
+    }
+    .beatline{
+      position:relative;
+      height:36px;
+      margin-bottom:10px;
+      background:
+        linear-gradient(90deg,transparent 0 8%,#dce7e4 8% 100%);
+      border-radius:12px;
+      overflow:hidden;
+    }
+    .beatline::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(90deg,
+          transparent 0%,
+          transparent 10%,
+          #2aa58e 10%,
+          #2aa58e 20%,
+          transparent 20%,
+          transparent 30%,
+          #2aa58e 30%,
+          #2aa58e 33%,
+          transparent 33%,
+          transparent 40%,
+          #2aa58e 40%,
+          #2aa58e 41.5%,
+          transparent 41.5%,
+          transparent 47%,
+          #2aa58e 47%,
+          #2aa58e 49%,
+          transparent 49%,
+          transparent 100%);
+      animation:slidebeat 2.6s linear infinite;
+      opacity:.95;
+    }
+    @keyframes slidebeat{
+      from{transform:translateX(-30%)}
+      to{transform:translateX(30%)}
+    }
+    .waiting{text-align:center;padding:30px 10px}
+    .big-med{font-size:52px;animation:floaty 2.5s ease-in-out infinite}
+    .qr-card{background:#f8fbfa;border:1px dashed #c8dcd7;border-radius:18px;padding:16px;margin:14px 0}
+    @media(max-width:740px){
+      main{padding:14px}
+      .layout,.hostgrid{grid-template-columns:1fr}
+      .panel{padding:16px}
+      .hot{width:34px;height:34px}
+      .rank{grid-template-columns:42px 1fr 74px 52px;font-size:14px}
+      .top{gap:6px}
+      .pod{padding:10px}
+      .podium-1{padding:18px 8px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *{animation:none!important;transition:none!important}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <b>✚ Camera empatiei</b>
+    <span class="pill" id="mode">Investigații medicale</span>
+  </header>
+
+  <main id="app"></main>
+
+  <script src="cases.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
